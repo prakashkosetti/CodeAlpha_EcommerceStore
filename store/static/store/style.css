@@ -142,3 +142,5 @@ h2 { font-size: 1.35rem; font-weight: 700; }
   .cart-table th:nth-child(2), .cart-table td:nth-child(2) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+.card-media { text-decoration: none; }
