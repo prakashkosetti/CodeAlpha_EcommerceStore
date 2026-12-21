@@ -1,7 +1,23 @@
 # CodeAlpha_EcommerceStore
 
+**Live demo:** https://prakashkosetti.pythonanywhere.com
+
 Task 1 of the CodeAlpha Full Stack Development internship: a simple e-commerce store
 built with **Django**, **HTML**, **CSS** and **JavaScript**. Database: SQLite.
+
+## Screenshots
+
+| Home | Cart |
+|---|---|
+| ![Home](screenshots/home.png) | ![Cart](screenshots/Cart.png) |
+
+| Login | Create account |
+|---|---|
+| ![Login](screenshots/Login.png) | ![Create account](screenshots/Create%20Account.png) |
+
+| My orders | Admin panel |
+|---|---|
+| ![My orders](screenshots/My%20Orders.png) | ![Admin](screenshots/admin.png) |
 
 ## Features
 - Product listing with search and category filter
@@ -12,6 +28,9 @@ built with **Django**, **HTML**, **CSS** and **JavaScript**. Database: SQLite.
 - Order history and order confirmation page (orders are private to each user)
 - Admin panel to manage categories, products and orders
 - Automated tests for the main flows
+
+## Tech stack
+Python, Django, SQLite, HTML, CSS, JavaScript
 
 ## Run it locally
 
@@ -46,6 +65,10 @@ store/
   tests.py
 ```
 
+## Deployment
+The live demo runs on PythonAnywhere. The deployed copy uses its own production
+settings (`DEBUG = False`, its own secret key and allowed host).
+
 ## Notes
 - Payment is "pay on delivery". No payment gateway is included.
-- `DEBUG = True` and the secret key are for development only. Change both before deploying.
+- `DEBUG = True` and the secret key in this repo are for development only. Change both before deploying.
