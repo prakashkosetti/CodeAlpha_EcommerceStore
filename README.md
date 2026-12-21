@@ -9,7 +9,7 @@ built with **Django**, **HTML**, **CSS** and **JavaScript**. Database: SQLite.
 
 | Home | Cart |
 |---|---|
-| ![Home](screenshots/home.png) | ![Cart](screenshots/Cart.png) |
+| ![Home](screenshots/home.png) | ![Cart](screenshots/Cart_1.png) |
 
 | Login | Create account |
 |---|---|
