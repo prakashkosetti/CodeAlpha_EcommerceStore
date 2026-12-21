@@ -1,0 +1,10 @@
+{% extends "store/base.html" %}
+{% block title %}Order placed{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Order #{{ order.pk }} is placed</h1>
+  <p class="muted">We will deliver to {{ order.full_name }}, {{ order.address }}, {{ order.city }} {{ order.postal_code }}. Status: {{ order.get_status_display }}.</p>
+</section>
+{% include "store/_order_items.html" %}
+<p class="actions"><a class="btn" href="{% url 'product_list' %}">Continue shopping</a> <a class="linklike" href="{% url 'order_history' %}">View all orders</a></p>
+{% endblock %}

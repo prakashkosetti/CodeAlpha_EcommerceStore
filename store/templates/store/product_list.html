@@ -1,0 +1,27 @@
+{% extends "store/base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{% if query %}Results for “{{ query }}”{% else %}Everything in stock{% endif %}</h1>
+  <p class="muted">{{ products|length }} product{{ products|length|pluralize }}</p>
+</section>
+
+<nav class="filters" aria-label="Categories">
+  <a href="{% url 'product_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}" class="pill {% if not active_category %}is-active{% endif %}">All</a>
+  {% for c in categories %}
+    <a href="?category={{ c.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}" class="pill {% if active_category == c.slug %}is-active{% endif %}">{{ c.name }}</a>
+  {% endfor %}
+</nav>
+
+{% if products %}
+  <div class="grid">
+    {% for p in products %}{% include "store/_card.html" %}{% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <h2>No products found</h2>
+    <p>Try a different search word or clear the filters.</p>
+    <a class="btn" href="{% url 'product_list' %}">Show all products</a>
+  </div>
+{% endif %}
+{% endblock %}

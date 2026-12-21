@@ -1,0 +1,41 @@
+{% extends "store/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'product_list' %}">Products</a> / <a href="{% url 'product_list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></p>
+
+<section class="detail">
+  <div class="detail-media cat-{{ product.category.slug }}">
+    {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<span class="initial">{{ product.name|slice:":1" }}</span>{% endif %}
+  </div>
+  <div class="detail-info">
+    <p class="card-cat">{{ product.category.name }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="price price-lg">₹{{ product.price|floatformat:"2g" }}</p>
+    <p class="desc">{{ product.description }}</p>
+
+    {% if product.in_stock %}
+      <p class="stock {% if product.stock <= 5 %}stock-low{% endif %}">
+        {% if product.stock <= 5 %}Only {{ product.stock }} left{% else %}In stock{% endif %}
+      </p>
+      <form method="post" action="{% url 'cart_add' product.id %}" class="js-add buy-form">{% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'cart_detail' %}">
+        <div class="stepper">
+          <button type="button" class="step" data-step="-1" aria-label="Decrease quantity">−</button>
+          <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity">
+          <button type="button" class="step" data-step="1" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="submit" class="btn">Add to cart</button>
+      </form>
+    {% else %}
+      <p class="stock stock-out">Out of stock</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if related %}
+<section class="related">
+  <h2>More in {{ product.category.name }}</h2>
+  <div class="grid">{% for p in related %}{% include "store/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

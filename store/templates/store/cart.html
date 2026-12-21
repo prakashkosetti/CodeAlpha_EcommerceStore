@@ -1,0 +1,46 @@
+{% extends "store/base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Your cart</h1></section>
+
+{% if cart|length %}
+<div class="cart-layout">
+  <table class="cart-table">
+    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th class="right">Subtotal</th><th><span class="sr-only">Remove</span></th></tr></thead>
+    <tbody>
+    {% for item in cart %}
+      <tr data-row="{{ item.product.id }}">
+        <td><a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a></td>
+        <td>₹{{ item.price|floatformat:"2g" }}</td>
+        <td>
+          <form method="post" action="{% url 'cart_update' item.product.id %}" class="js-qty">{% csrf_token %}
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}" aria-label="Quantity for {{ item.product.name }}">
+          </form>
+        </td>
+        <td class="right">₹<span class="line-subtotal">{{ item.subtotal|floatformat:"2g" }}</span></td>
+        <td class="right">
+          <form method="post" action="{% url 'cart_remove' item.product.id %}">{% csrf_token %}
+            <button type="submit" class="linklike">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <aside class="summary">
+    <h2>Order total</h2>
+    <p class="summary-total">₹<span id="cart-total">{{ cart.total|floatformat:"2g" }}</span></p>
+    <a class="btn btn-block" href="{% url 'checkout' %}">Go to checkout</a>
+    {% if not user.is_authenticated %}<p class="muted small">You will be asked to log in first.</p>{% endif %}
+    <a class="linklike small" href="{% url 'product_list' %}">Keep shopping</a>
+  </aside>
+</div>
+{% else %}
+<div class="empty">
+  <h2>Your cart is empty</h2>
+  <p>Add a product and it will show up here.</p>
+  <a class="btn" href="{% url 'product_list' %}">Browse products</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<section class="page-head"><h1>My orders</h1></section>
+{% for order in orders %}
+  <section class="order">
+    <header class="order-head">
+      <h2>Order #{{ order.pk }}</h2>
+      <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+      <span class="muted">{{ order.created|date:"j M Y, H:i" }}</span>
+    </header>
+    {% include "store/_order_items.html" %}
+  </section>
+{% empty %}
+  <div class="empty">
+    <h2>No orders yet</h2>
+    <p>Orders you place will be listed here.</p>
+    <a class="btn" href="{% url 'product_list' %}">Browse products</a>
+  </div>
+{% endfor %}
+{% endblock %}

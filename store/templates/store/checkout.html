@@ -1,0 +1,20 @@
+{% extends "store/base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Checkout</h1></section>
+<div class="cart-layout">
+  <form method="post" class="form-card">{% csrf_token %}
+    <h2>Delivery details</h2>
+    {% include "store/_fields.html" %}
+    <button type="submit" class="btn">Place order</button>
+  </form>
+  <aside class="summary">
+    <h2>Your items</h2>
+    <ul class="plain">
+      {% for item in cart %}<li><span>{{ item.quantity }} × {{ item.product.name }}</span><span>₹{{ item.subtotal|floatformat:"2g" }}</span></li>{% endfor %}
+    </ul>
+    <p class="summary-total">₹{{ cart.total|floatformat:"2g" }}</p>
+    <p class="muted small">Pay on delivery. This demo store does not take online payments.</p>
+  </aside>
+</div>
+{% endblock %}

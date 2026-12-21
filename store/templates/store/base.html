@@ -1,0 +1,53 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shop{% endblock %} | Haat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{% url 'product_list' %}">Haat</a>
+      <form class="search" method="get" action="{% url 'product_list' %}" role="search">
+        <label class="sr-only" for="q">Search products</label>
+        <input id="q" type="search" name="q" value="{{ query|default:'' }}" placeholder="Search products">
+        <button type="submit" class="btn btn-ghost">Search</button>
+      </form>
+      <nav class="nav" aria-label="Main">
+        {% if user.is_authenticated %}
+          <a href="{% url 'order_history' %}">My orders</a>
+          <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}
+            <button type="submit" class="linklike">Log out ({{ user.username }})</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a>
+          <a href="{% url 'register' %}">Create account</a>
+        {% endif %}
+        <a class="cart-link" href="{% url 'cart_detail' %}">Cart <span id="cart-count" class="badge">{{ cart_count }}</span></a>
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="wrap">
+    <ul class="messages" role="status">
+      {% for m in messages %}<li class="msg msg-{{ m.tags }}">{{ m }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <main class="wrap">{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="wrap">Haat is a demo store built for the CodeAlpha Full Stack Development internship. No real payments are taken.</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{% static 'store/main.js' %}"></script>
+</body>
+</html>
